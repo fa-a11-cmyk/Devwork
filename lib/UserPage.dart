@@ -4,7 +4,7 @@ import 'package:apppliaction_with_amal/rounded_input_filed.dart';
 import 'package:apppliaction_with_amal/text_filed_container.dart';
 import 'package:apppliaction_with_amal/rounded_password_field.dart';
 import 'package:apppliaction_with_amal/roundedButton.dart';
-import 'Create.dart ' ;
+
 import 'dart:convert';
 import 'package:curved_navigation_bar/curved_navigation_bar.dart';
 class UserPage extends StatelessWidget {
@@ -70,10 +70,10 @@ class UserPage extends StatelessWidget {
                           child: Column(
                             children: [
 
-                              RoundedButton(text: 'Developer ', press: () {Navigator.pushNamed(context, '/home');
+                              RoundedButton(text: 'Developer ', press: () {Navigator.pushNamed(context, '/con');
                               }),
 
-                              RoundedButton(text: 'Company ', press: () {Navigator.pushNamed(context, '/home');
+                              RoundedButton(text: 'Company ', press: () {Navigator.pushNamed(context, '/comp');
                               }),
                               const SizedBox(
                                 height: 10,

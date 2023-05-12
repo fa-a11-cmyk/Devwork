@@ -5,7 +5,7 @@ import 'package:apppliaction_with_amal/rounded_input_filed.dart';
 import 'package:apppliaction_with_amal/text_filed_container.dart';
 import 'package:apppliaction_with_amal/rounded_password_field.dart';
 import 'package:apppliaction_with_amal/roundedButton.dart';
-import 'Create.dart ' ;
+
 import 'dart:convert';
 class SignupPage extends StatelessWidget {
   const SignupPage({Key? key}) : super(key: key);

@@ -1,213 +1,246 @@
- import 'package:apppliaction_with_amal/Company.dart';
-import 'package:curved_navigation_bar/curved_navigation_bar.dart';
- import 'package:flutter/material.dart';
- import 'package:flutter/services.dart';
 
-//
- class AboutUs extends StatefulWidget {
-   const AboutUs({super.key});
+import 'package:flutter/material.dart';
 
-   @override
-   _AboutUsState createState() => _AboutUsState();
+class AboutUs extends StatefulWidget {
+  const AboutUs({super.key});
 
- }
-  class _AboutUsState extends State<AboutUs> {
-    @override
-    Widget build(BuildContext context) {
-      Size size = MediaQuery
-          .of(context)
-          .size;
-      return SafeArea(
-        child: Scaffold(
-          bottomNavigationBar: CurvedNavigationBar(backgroundColor: Colors.grey,
-            items: [
+  @override
+  _AboutUsState createState() => _AboutUsState();
+}
 
-              GestureDetector(onTap : (){ Navigator.pushNamed(context, '/home');}, child: Icon(Icons. home)),
-              GestureDetector (onTap : (){ Navigator.pushNamed(context, '/second');}, child :Icon(Icons.add)),
-              GestureDetector (onTap : () { Navigator.pushNamed(context, '/home');}, child :Icon(Icons.search)),
-            ],
-          ) ,
-          backgroundColor: Color(0xff5dc9b7),
-          body: SizedBox(
-            width: size.width,
-            height: size.height,
-            child: SingleChildScrollView(
-              child: Stack(
-                children: [
-                  Container(
-                    height: 250,
-                    width: 600,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      image: DecorationImage(
-                        image: AssetImage('img/img111.jpg'),
-                      ),
-                    ),
-                  ),
-                  Padding(
-                    padding:   const EdgeInsets. only(top: 320.0),
-                    child: Container(
-                      width:
-                      double.infinity,
+class _AboutUsState extends State<AboutUs> with SingleTickerProviderStateMixin {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        backgroundColor: Color(0xff30BFBF),
+        title:Text('AboutUs',
+          style: TextStyle(
+            color: Color(0xffffffff),
+            fontSize: 22, fontFamily: 'serif',
+            fontWeight: FontWeight.bold,
+          ),) ,
 
-                      decoration: const BoxDecoration(
-                        color: Colors.white70,
-                        borderRadius: BorderRadius.only(
-                          topLeft: Radius.circular(20),
-                          topRight: Radius.circular(50),
-                          bottomLeft: Radius.circular(50),
-                          bottomRight: Radius.circular(50),
-                        ),
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.center,
-                        children: [
-                          const SizedBox(
-                            height: 10,
-                          ),
-                          const Text(
-                            "Welcome Back! \n"
-                            'We are two students in university, qui cree cette application dans\n'
-                                'le cas de realiser notre projet de fin detude .\n'
-                                'hhqhxiijhqshxjjjjjjjjjjjjjjxbbxxbb \n'
-                                'bhdhhhhdhhdhdhhd \n'
-                                'hhdhhyzjzkoos\n'
-                                'vwwbwhytueinx qlqoehrh \n'
-                                'hdhhdh\n ',
-                            style: TextStyle(
-                                color: Colors.grey,
-                                fontFamily: 'OpenSans',
-                                fontSize:16,
-                                fontWeight: FontWeight.w600),
-                          ),
+        actions: [
 
+          TextButton(
+            onPressed: () {
+              Navigator.pushNamed(context, '/login');
+            },
+            child: Text(
+              'Se connecter',
+              style: TextStyle(
+                fontSize: 12,
+                color: Colors.black,
+                fontWeight: FontWeight.bold,
+                //backgroundColor: Color(0xff97bece),
 
-                        ],
-                      ),
-                    ),
-                  )
-                ],
               ),
             ),
           ),
-        ),
-      );
-    }
-  }
-
-//
-  /*  Widget AboutUs() {
-      return Column(
-        crossAxisAlignment: CrossAxisAlignment.center,
-       children: <Widget>[
-         const Text(
-          'Hi',
-            style: TextStyle(
-                color: Colors.black45,
-                fontSize: 27,
-               fontWeight: FontWeight.bold
-           ),       ),
-         Container(
-
-          alignment: Alignment.centerLeft,
-           decoration: BoxDecoration(
-               color: Colors.indigo.shade50,
-               borderRadius: BorderRadius.circular(100),
-              boxShadow: [
-               BoxShadow(
-                   color: Colors.black,
-                   blurRadius: 6,
-                     offset: Offset(0, 2)
-                 )
-               ]
+          IconButton(onPressed:  () {
+          Navigator.pushNamed(context, '/home');
+          },icon: Icon(Icons.home_outlined,), )
 
 
-           ),
-           height: 400,
-           width: 500,
+           ,] ),
 
-           child: TextFormField(
-             minLines: 4,
-             maxLines: 10,
-             style: const TextStyle(
-                 color: Colors.black
+
+
+
+
+
+      body: SingleChildScrollView(
+        child: Column(children: [
+          Container(
+            height: 350,
+            width: 950,
+            decoration: BoxDecoration(
+              image:DecorationImage(
+                image:AssetImage('img/amal.jpg'),
               ),
-              decoration: const InputDecoration(
-                  border: InputBorder.none,
-                  contentPadding: EdgeInsets.only(top: 14),
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.all(16.0),
+            child: Text(
+              '   Bienvenue au Caval-Héros'
+                  ' votre club équestre préféré à Monastir! '
+                  'Nous sommes ravis de vous accueillir dans notre monde équestre,'
+                  'où les chevaux et les cavaliers se rencontrent pour vivre des aventures inoubliables.'
+                  ' Notre club est spécialisé dans les disciplines de saut d\'obstacle,'
+                  'd\'endurance et de balades à cheval en mer. Nous offrons également des balades en forêt et sur'
+                  'le parcours de golf local.'
+                  'Que vous soyez débutant ou expérimenté, notre équipe de professionnels passionnés'
+                  'est là pour vous aider à développer votre amour pour les chevaux tout en vous assurant'
+                  'une expérience de qualité et en toute sécurité. '
+                  'Venez découvrir le monde équestre avec Caval Héros.',
+              style: TextStyle(
+                // color: Color(0xff97bece),
+                backgroundColor: Colors.white.withOpacity(0.8),
+                fontSize: 16, fontFamily: 'serif',
+                fontWeight: FontWeight.bold,
+              ),
+              textAlign: TextAlign.justify,
+            ),
+          ),
+          SizedBox(height: 30.0),
+          Row(
+            children: [
+              SizedBox(height: 30.0),
+              Container(
+                alignment: Alignment.center,
+                height: 120,
+                width: 80,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  image:DecorationImage(
+                    image:AssetImage('img/fatma.jpg'),
+                  ),
+                ),
+              ),
+              SizedBox(width: 10.0), // Ajout d'un SizedBox pour espacer les deux containers
+              Container(
+                alignment: Alignment.center,
+                height: 120,
+                width: 80,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  image:DecorationImage(
+                    image:AssetImage('img/amal.jpg'),
+                  ),
+                ),
+              ),
+            ],
+          ),
 
-                 hintText: 'Welcome Again in Developer Work'
-                     ', we are two students in university '
-             ' we making this application for one objective '
-            'who to connect developer and service providers in relation to '
-             'find the right job . '
-                    'THANK YOU FOR ATTENTION  '
-                ,
-                hintStyle: TextStyle(
-                    fontSize: 20,
-                    color: Colors.black
-                 )
 
-             ),
-           ),
-         )
+          SizedBox(height: 30.0),
 
-       ],
-    );
-   }
-
-   @override
-   Widget build(BuildContext context) {
-     return Scaffold(
-         resizeToAvoidBottomInset: false,
-         body: AnnotatedRegion<SystemUiOverlayStyle>(
-           value: SystemUiOverlayStyle.light,
-            child: GestureDetector(
-              child: Stack(
-                children: <Widget>[
-                Container(
-                  height: double.infinity,
-                  width: double.infinity,
-                   decoration: const BoxDecoration(
-                     gradient:LinearGradient(
-                          begin: Alignment.topCenter,
-                         end: Alignment.bottomCenter,
-                        colors:[
-                         Color(0xffd94dd9),
-                         Color(0xffe5e4e2),
-                        Color(0xffe5e4e2),
-                        Color(0xffcd96cd),]
-                     ),
+          Padding(
+              padding: const EdgeInsets.all(2.0),
+              child: Container(
+                decoration: const BoxDecoration(
+                  color: Color(0x4430bfbf),
+                  borderRadius: BorderRadius.only(
+                    topLeft: Radius.circular(0),
+                    topRight: Radius.circular(0),
+                    bottomLeft: Radius.circular(0),
+                    bottomRight: Radius.circular(0),
+                  ),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Text(
+                      'Contactez-nous',
+                      style: TextStyle(
+                        fontSize: 20.0,
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
-                      //image: DecorationImage(
-                     //                          image: AssetImage("img/img30.jpg"),
-                     //                          fit: BoxFit.cover
-                      //                      ),
+                    SizedBox(height: 20.0),
+                    Row(
+                      children: [
+                        Icon(Icons.phone),
+                        SizedBox(width: 10.0),
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'Numéro de téléphone : ',
+                              style: TextStyle(fontSize: 16.0,
 
-
-
-                    child: Column(
-                     mainAxisAlignment: MainAxisAlignment.center,
-                    children: <Widget>[
-                      const Text(
-                         'About Us',      style: TextStyle(
-                           color: Colors.white,
-                           fontSize: 35,
-                          fontWeight: FontWeight.bold,
-                          ),
-                       ),
-                       const SizedBox(height: 30),
-                       AboutUs(),
-
+                              ),
+                            ),
+                            Text(
+                              '+216 51 461 533 ',
+                              style: TextStyle(
+                                fontSize: 16.0,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                          ],
+                        ),
                       ],
-                   ),
+                    ),
+                    SizedBox(height: 20.0),
+                    Text(
+                      'Suivez-nous sur les réseaux sociaux',
+                      style: TextStyle(
+                        fontSize: 20.0,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    SizedBox(height: 10.0),
+                    Row(
+                      children: [
+                        GestureDetector(
+                          onTap: () {
 
-                 ),
-               ],
-              ),
-           ),
-         )
-      );
-    }
+
+                          },
+                          child: Row(
+                            children: [
+                              Icon(Icons.facebook),
+                              SizedBox(width: 10.0),
+                              Text(
+                                'Dev Work',
+                                style: TextStyle(fontSize: 16.0,),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+
+                    SizedBox(height: 10.0),
+                    Row(
+                      children: [
+                        GestureDetector(
+                          onTap: () {
+
+                          },
+                          child: Row(
+                            children: [
+                              Icon(Icons.mail_outlined),
+                              SizedBox(width: 10.0),
+                              Text(
+                                'Devwork@gmail.com',
+                                style: TextStyle(fontSize: 16.0,),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+
+                    SizedBox(height: 10.0),
+                    Row(
+                      children: [
+                        GestureDetector(
+                          onTap: () {
+
+                          },
+                          child: Row(
+                            children: [
+                              Icon(Icons.location_on),
+                              SizedBox(width: 10.0),
+                              Text(
+                                'Tunisie ',
+                                style: TextStyle(fontSize: 16.0,),
+                              ),
+                            ],
+                          ),
+
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              )  ),
+        ]),
+      ),
+    );
   }
-*/
+}

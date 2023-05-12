@@ -6,7 +6,6 @@ class LanguagesScreen extends StatefulWidget {
   @override
   _LanguagesScreenState createState() => _LanguagesScreenState();
 }
-
 class _LanguagesScreenState extends State<LanguagesScreen> {
   int languageIndex = 0;
 

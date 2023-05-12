@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 
-class SettingsOnePage extends StatefulWidget {
-  const SettingsOnePage({Key? key}) : super(key: key);
+class SettingsPage extends StatefulWidget {
+  const SettingsPage({Key? key}) : super(key: key);
 
   @override
-  _SettingsOnePageState createState() => _SettingsOnePageState();
-}
+  _SettingsPageState createState() => _SettingsPageState();
 
-class _SettingsOnePageState extends State<SettingsOnePage> {
+}
+class _SettingsPageState extends State<SettingsPage> {
   late bool _dark;
 
   @override
@@ -89,17 +89,7 @@ class _SettingsOnePageState extends State<SettingsOnePage> {
                         borderRadius: BorderRadius.circular(10.0)),
                     child: Column(
                       children: <Widget>[
-                        ListTile(
-                          leading: Icon(
-                            Icons.lock_outline,
-                            color: Color(0xff4666FFF),
-                          ),
-                          title: Text("Change Password"),
-                          trailing: Icon(Icons.keyboard_arrow_right),
-                          onTap: () {
-                            //open change password
-                          },
-                        ),
+
                         _buildDivider(),
                         ListTile(
                           leading: Icon(
@@ -114,57 +104,16 @@ class _SettingsOnePageState extends State<SettingsOnePage> {
                           },
                         ),
                         _buildDivider(),
-                        ListTile(
-                          leading: Icon(
-                            Icons.location_on,
-                            color: Color(0xff4666FFF),
-                          ),
-                          title: Text("Change Location"),
-                          trailing: Icon(Icons.keyboard_arrow_right),
-                          onTap: () {
-                            //open change location
-                          },
-                        ),
+
                       ],
                     ),
                   ),
                   const SizedBox(height: 20.0),
-                  Text(
-                    "Notification Settings",
-                    style: TextStyle(
-                      fontSize: 20.0,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.indigo,
-                    ),
-                  ),
-                  SwitchListTile(
-                    activeColor: Color(0xff4666FFF),
-                    contentPadding: const EdgeInsets.all(0),
-                    value: true,
-                    title: Text("Received notification"),
-                    onChanged: (val) {},
-                  ),
-                  SwitchListTile(
-                    activeColor:Color(0xff4666FFF),
-                    contentPadding: const EdgeInsets.all(0),
-                    value: false,
-                    title: Text("Received newsletter"),
-                    onChanged: null,
-                  ),
-                  SwitchListTile(
-                    activeColor: Color(0xff4666FFF),
-                    contentPadding: const EdgeInsets.all(0),
-                    value: true,
-                    title: Text("Received Offer Notification"),
-                    onChanged: (val) {},
-                  ),
-                  SwitchListTile(
-                    activeColor:Color(0xff4666FFF),
-                    contentPadding: const EdgeInsets.all(0),
-                    value: true,
-                    title: Text("Received App Updates"),
-                    onChanged: null,
-                  ),
+
+
+
+
+
                   const SizedBox(height: 60.0),
                 ],
               ),
