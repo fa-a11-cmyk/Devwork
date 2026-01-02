@@ -1,35 +1,31 @@
-
 import 'package:apppliaction_with_amal/RoundedButtonSignup.dart';
 import 'package:flutter/material.dart';
 import 'package:apppliaction_with_amal/RoundedIcon.dart';
 import 'package:apppliaction_with_amal/text_filed_container_Con.dart';
 import 'package:apppliaction_with_amal/rounded_input_field_Com.dart';
-import 'package:apppliaction_with_amal/rounded_password_field.dart';
 import 'package:apppliaction_with_amal/roundedButton.dart';
-
-import 'dart:convert';
 import 'package:google_fonts/google_fonts.dart';
-
-
-
+import 'dart:io';
+import 'package:path/path.dart' as path;
+import 'package:flutter/material.dart';
+import 'package:pdf/pdf.dart';
+import 'package:pdf/widgets.dart' as pw;
+import 'package:pdf/widgets.dart' show Document, PageTheme, Font;
 class CondidatPage extends StatelessWidget {
   const CondidatPage({Key? key}) : super(key: key);
-
   @override
   Widget build(BuildContext context) {
     Size size = MediaQuery.of(context).size;
     return SafeArea(
       child: Scaffold(
-        backgroundColor:Color(0xff229C9C),
+        backgroundColor:Color(0xff6a22ff),
 
         body: SingleChildScrollView(
+
           child: Column(
               children: [
                 Stack(
                   children: [
-
-
-
                     ClipPath(
                       clipper: DrawClip2(),
                       child: Container(
@@ -49,7 +45,7 @@ class CondidatPage extends StatelessWidget {
                         height: size.height * 0.8,
                         decoration: BoxDecoration(
                             gradient: LinearGradient(
-                                colors: [Color(0xff329C9C), Color(0xffCFF4D2)],
+                                colors: [Color(0xff6a22ff), Color(0xffCFF4D2)],
 
                                 begin: Alignment.topLeft,
                                 end: Alignment.bottomRight)),
@@ -78,31 +74,44 @@ class CondidatPage extends StatelessWidget {
                               height: 20,
                             ),
                             const Text(
-                              "New Developer  ",
+                              "New work request ",
                               style: TextStyle(
                                   color: Colors.white,
                                   fontFamily: 'OpenSans',
-                                  fontSize: 20,
+                                  fontSize: 25,
                                   fontWeight: FontWeight.w600),
                             ),
                             Form(
                               child: Column(
                                 children: [
+                                  
                                   const  RoundedInputField(
-                                      hintText: "Name",  icon: Icons.person  ),
-                                  const  RoundedInputField(
-                                      hintText: "Email", icon: Icons.email  ),
-                                  const  RoundedInputField(
-                                      hintText: "Phone",  icon: Icons.phone  ),
-                                  const   RoundedInputField(
-                                      hintText: "Country", icon: Icons.house  ),
-                                  const   RoundedInputField(
-                                      hintText: "Framework ", icon: Icons.laptop),
-                                  const   RoundedInputField(
-                                      hintText: "CV   ", icon: Icons.document_scanner ),
 
-                                  RoundedButtonSignup(text: 'Add', press: () {Navigator.pushNamed(context, '/home');
-                                  }),
+
+
+                                      hintText: "Age",  icon: Icons.person_add_alt_sharp ),
+                                  const   RoundedInputField(
+
+
+
+                                      hintText: "job", icon: Icons.house  ),
+                                  const   RoundedInputField(
+
+                  hintText: "Framework ", icon: Icons.laptop),
+
+                  ElevatedButton(
+  style: ElevatedButton.styleFrom(
+    primary: Color(0xFF6A22FF),
+  ),
+  onPressed: generatePDF,
+  child: Text('Générer le PDF'),
+),
+
+                                  RoundedButtonSignup(text: 'Add', press: () {
+
+
+                                  },),
+                                 
                                   const SizedBox(
                                     height: 10,
                                   ),
@@ -128,8 +137,42 @@ class CondidatPage extends StatelessWidget {
         ),
       ),
     );
+
   }
 }
+
+
+
+
+void generatePDF() {
+  try {
+    // Get the document directory path
+    String documentsDirectory = Directory.current.path;
+
+    // Specify the relative path to the PDF file
+    String pdfPath = path.join(documentsDirectory, 'path', 'to', 'pdf', 'file.pdf');
+
+    // Create the directory if it doesn't exist
+    Directory pdfDirectory = Directory(path.dirname(pdfPath));
+    if (!pdfDirectory.existsSync()) {
+      pdfDirectory.createSync(recursive: true);
+    }
+
+    // Code to generate the PDF and save it to the specified path
+    File pdfFile = File(pdfPath);
+    // Rest of the code to generate the PDF...
+
+    // Example: Writing a sample text to the file
+    pdfFile.writeAsStringSync('Sample PDF content');
+
+    print('PDF generated successfully!');
+  } catch (e) {
+    print('Error occurred while generating the PDF: $e');
+  }
+}
+
+
+
 
 class DrawClip extends CustomClipper<Path> {
   @override

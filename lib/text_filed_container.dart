@@ -13,7 +13,8 @@ class TextFieldContainer extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal:20,vertical:5),
       width: size.width *0.8,
       decoration: BoxDecoration(
-        color: Color(0xff5dc9b7),
+        color:Color.fromARGB(202, 108, 34, 255),
+
         borderRadius: BorderRadius.circular(29),
       ),
       child: child,

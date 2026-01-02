@@ -12,10 +12,10 @@ class RoundedButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    Size size = MediaQuery.of(context).size;
+    ;
     return Container(
       margin: const EdgeInsets.symmetric(vertical: 10),
-      width: size.width * 0.5,
+      //width: size.width * 0.5,
       child: ClipRRect(
         borderRadius: BorderRadius.circular(29),
         child: newElevatedButton(),
@@ -31,7 +31,7 @@ class RoundedButton extends StatelessWidget {
       ),
       onPressed: press,
       style: ElevatedButton.styleFrom(
-          primary: Color(0xff5dc9b7),
+          primary:  Color(0xff6a22ff),
           padding: const EdgeInsets.symmetric(horizontal: 40,vertical: 10),
           textStyle: TextStyle(
               letterSpacing: 2,

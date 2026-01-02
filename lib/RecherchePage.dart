@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import'rounded_input_filed.dart';
 import 'roundedButton.dart';
 import 'package:curved_navigation_bar/curved_navigation_bar.dart';
-
+import 'dart:convert' as convert;
+import 'package:http/http.dart' as http;
+import 'package:apppliaction_with_amal/services/api_services_condidature.dart';
 class RecherchePage extends StatelessWidget {
   const RecherchePage({Key? key}) : super(key: key);
 @override
@@ -11,14 +12,7 @@ Widget build(BuildContext context) {
   Size size = MediaQuery.of(context).size;
   return SafeArea(
     child: Scaffold(
-      bottomNavigationBar: CurvedNavigationBar(backgroundColor: Color(0xff33E787),
-        items: [
-
-          GestureDetector(onTap : (){ Navigator.pushNamed(context, '/home');}, child: Icon(Icons. home)),
-          GestureDetector (onTap : (){ Navigator.pushNamed(context, '/second');}, child :Icon(Icons.add)),
-          GestureDetector (onTap : () { Navigator.pushNamed(context, '/home');}, child :Icon(Icons.search)),
-        ],
-      ) ,
+     
       backgroundColor: Colors.white,
       body: SizedBox(
         width: size.width,
@@ -69,12 +63,12 @@ Widget build(BuildContext context) {
                         child: Column(
                           children: [
                             const SizedBox(height: 27),
-                            const RoundedInputField(
+                            RoundedInputField(
                                 hintText: "JOB", icon: Icons.work_outline),
-                            const RoundedInputField(
+                            RoundedInputField(
                                 hintText: "FRAMEWORK", icon: Icons.laptop),
 
-                            RoundedButton(text: 'SEARCH', press: () {}),
+                            RoundedButton(text: 'SEARCH', press: () {  ApiService().getcondidature();}),
                             const SizedBox(
                               height: 40,
                             ),

@@ -13,16 +13,8 @@ class UserPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     Size size = MediaQuery.of(context).size;
-    return SafeArea(
-      child: Scaffold(
-        bottomNavigationBar: CurvedNavigationBar(backgroundColor: Color(0xff30BFBF),
-          items: [
-
-            GestureDetector(onTap : (){ Navigator.pushNamed(context, '/home');}, child: Icon(Icons. home)),
-            GestureDetector (onTap : (){ Navigator.pushNamed(context, '/second');}, child :Icon(Icons.add)),
-            GestureDetector (onTap : () { Navigator.pushNamed(context, '/home');}, child :Icon(Icons.search)),
-          ],
-        ) ,
+    return Scaffold(
+     
         backgroundColor: Colors.white,
         body: SizedBox(
           width: size.width,
@@ -31,13 +23,13 @@ class UserPage extends StatelessWidget {
             child: Stack(
               children: [
                 Container(
-                  height: 230,
-                  width: 410,
+                  height: 400,
+                  width: 500,
 
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
                     image:DecorationImage(
-                      image:AssetImage('img/img702.png'),
+                      image:AssetImage('img/img6666.jpg'),
                     ),
                   ),
                 ),
@@ -58,22 +50,39 @@ class UserPage extends StatelessWidget {
 
                         const SizedBox(height: 20),
                         const Text(
-                          "User Connect ?",
+                          "Find the Right Job.\n Discover it on Devwork.\n",
                           style: TextStyle(
-                              color: Colors.black,
+                              color: Color(0xff6a22ff),
                               fontFamily: 'OpenSans',
-                              fontSize: 20,
+                              fontSize: 25,
+                              fontWeight: FontWeight.bold),
+                              textAlign: TextAlign.start,
+                        ),
+                                     const SizedBox(height: 2),
+Divider(
+  color: Colors.black,  // Couleur de la ligne
+  thickness: 1.0,       // Épaisseur de la ligne
+),
+                                     const SizedBox(height: 10),
+                        const Text(
+                         
+"Millions of jobs. Search by what matters to you and find the one that's right for you..",
+                          style: TextStyle(
+                              color: Colors.grey,
+                              fontFamily: 'OpenSans',
+                              fontSize: 12,
                               fontWeight: FontWeight.w600),
+                              textAlign: TextAlign.start,
                         ),
                         const SizedBox(height:20),
                         Form(
                           child: Column(
                             children: [
-
-                              RoundedButton(text: 'Developer ', press: () {Navigator.pushNamed(context, '/con');
+                               SizedBox(),
+                              RoundedButton(text: 'Looking for a job ', press: () {Navigator.pushNamed(context, '/job');
                               }),
 
-                              RoundedButton(text: 'Company ', press: () {Navigator.pushNamed(context, '/comp');
+                              RoundedButton(text: 'Job offers ', press: () {Navigator.pushNamed(context, '/off');
                               }),
                               const SizedBox(
                                 height: 10,
@@ -94,7 +103,7 @@ class UserPage extends StatelessWidget {
             ),
           ),
         ),
-      ),
+    
     );
   }
 }

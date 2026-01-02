@@ -63,13 +63,13 @@ class SignupPage extends StatelessWidget {
                         Form(
                           child: Column(
                             children: [
-                              const  RoundedInputField(
+                             RoundedInputField(
                                   hintText: "Name", icon: Icons.person  ),
-                              const  RoundedInputField(
+                            RoundedInputField(
                                   hintText: "Email", icon: Icons.email  ),
-                              const  RoundedInputField(
+                              RoundedInputField(
                                   hintText: "Phone", icon: Icons.phone  ),
-                             const   RoundedInputField(
+                            RoundedInputField(
                                   hintText: "Country", icon: Icons.house  ),
                               RoundedPasswordField (  ),
 

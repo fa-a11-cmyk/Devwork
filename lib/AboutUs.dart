@@ -10,46 +10,42 @@ class AboutUs extends StatefulWidget {
 
 class _AboutUsState extends State<AboutUs> with SingleTickerProviderStateMixin {
   @override
+  late bool _dark;
+
+  @override
+  void initState() {
+    super.initState();
+    _dark = false;
+  }
+
+  Brightness _getBrightness() {
+    return _dark ? Brightness.dark : Brightness.light;
+  }
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Color(0xff30BFBF),
-        title:Text('AboutUs',
-          style: TextStyle(
-            color: Color(0xffffffff),
-            fontSize: 22, fontFamily: 'serif',
-            fontWeight: FontWeight.bold,
-          ),) ,
-
-        actions: [
-
-          TextButton(
-            onPressed: () {
-              Navigator.pushNamed(context, '/login');
-            },
-            child: Text(
-              'Se connecter',
+          elevation: 0,
+          brightness: _getBrightness(),
+          iconTheme: IconThemeData(color: _dark ? Colors.white : Colors.black),
+          backgroundColor:  Color(0xff6a22ff),
+            title:Text('AboutUs',
               style: TextStyle(
-                fontSize: 12,
-                color: Colors.black,
+                color: Color(0xffffffff),
+                fontSize: 22, fontFamily: 'serif',
                 fontWeight: FontWeight.bold,
-                //backgroundColor: Color(0xff97bece),
-
-              ),
-            ),
-          ),
-          IconButton(onPressed:  () {
-          Navigator.pushNamed(context, '/home');
-          },icon: Icon(Icons.home_outlined,), )
-
-
-           ,] ),
-
-
-
-
-
-
+              ), ),
+           // style: TextStyle(color: _dark ? Colors.white : Colors.black),
+          actions: <Widget>[
+            IconButton(
+              icon: Icon(Icons.dark_mode),
+              onPressed: () {
+                setState(() {
+                  _dark = !_dark;
+                });
+              },
+            )
+          ],
+      ),
       body: SingleChildScrollView(
         child: Column(children: [
           Container(
@@ -57,24 +53,24 @@ class _AboutUsState extends State<AboutUs> with SingleTickerProviderStateMixin {
             width: 950,
             decoration: BoxDecoration(
               image:DecorationImage(
-                image:AssetImage('img/amal.jpg'),
+                image:AssetImage('img/img222.jpg'),
               ),
             ),
           ),
           Padding(
             padding: const EdgeInsets.all(16.0),
             child: Text(
-              '   Bienvenue au Caval-Héros'
-                  ' votre club équestre préféré à Monastir! '
-                  'Nous sommes ravis de vous accueillir dans notre monde équestre,'
-                  'où les chevaux et les cavaliers se rencontrent pour vivre des aventures inoubliables.'
-                  ' Notre club est spécialisé dans les disciplines de saut d\'obstacle,'
-                  'd\'endurance et de balades à cheval en mer. Nous offrons également des balades en forêt et sur'
-                  'le parcours de golf local.'
-                  'Que vous soyez débutant ou expérimenté, notre équipe de professionnels passionnés'
-                  'est là pour vous aider à développer votre amour pour les chevaux tout en vous assurant'
-                  'une expérience de qualité et en toute sécurité. '
-                  'Venez découvrir le monde équestre avec Caval Héros.',
+              '   Welcome to our application! We are a dedicated team of developers passionate about creating innovative solutions in the world of technology.'
+               ' Our team consists of talented individuals, all pursuing our 3rd year in Business Computing at ISI Mahdia. Our extensive knowledge and expertise in software development have been instrumental in bringing this application to life.'
+
+            'Our goal is to provide you with a user-friendly platform that caters to your specific needs. We understand the importance of efficiency and effectiveness in today fast-paced business environment, which is why we have meticulously crafted this application to streamline your workflow and enhance productivity.'
+
+               ' We value your feedback and continuously work towards improving our application based on your suggestions and requirements. Your satisfaction is our top priority, and we are committed to delivering a reliable and cutting-edge solution that meets your expectations.'
+
+           ' Thank you for choosing our application. We hope you enjoy using it as much as we enjoyed creating it. If you have any questions or need assistance, please do not hesitate to reach out to us. We are here to help and make your experience exceptional.'
+
+               ' Best regards,'
+                'The DevWork Team.',
               style: TextStyle(
                 // color: Color(0xff97bece),
                 backgroundColor: Colors.white.withOpacity(0.8),
@@ -89,6 +85,10 @@ class _AboutUsState extends State<AboutUs> with SingleTickerProviderStateMixin {
             children: [
               SizedBox(height: 30.0),
               Container(
+                margin: EdgeInsets.symmetric(
+                  //vertical: 10.0, // Marge de 10 pixels en haut et en bas
+                  horizontal:60.0, // Marge de 20 pixels à gauche et à droite
+                ),
                 alignment: Alignment.center,
                 height: 120,
                 width: 80,
@@ -104,6 +104,10 @@ class _AboutUsState extends State<AboutUs> with SingleTickerProviderStateMixin {
                 alignment: Alignment.center,
                 height: 120,
                 width: 80,
+                margin: EdgeInsets.symmetric(
+                  //vertical: 10.0, // Marge de 10 pixels en haut et en bas
+                  horizontal: 60.0, // Marge de 20 pixels à gauche et à droite
+                ),
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   image:DecorationImage(
@@ -121,7 +125,7 @@ class _AboutUsState extends State<AboutUs> with SingleTickerProviderStateMixin {
               padding: const EdgeInsets.all(2.0),
               child: Container(
                 decoration: const BoxDecoration(
-                  color: Color(0x4430bfbf),
+                  color:  Color.fromARGB(143, 108, 34, 255),
                   borderRadius: BorderRadius.only(
                     topLeft: Radius.circular(0),
                     topRight: Radius.circular(0),
@@ -133,7 +137,7 @@ class _AboutUsState extends State<AboutUs> with SingleTickerProviderStateMixin {
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
                     Text(
-                      'Contactez-nous',
+                      'Contact us',
                       style: TextStyle(
                         fontSize: 20.0,
                         fontWeight: FontWeight.bold,
@@ -148,7 +152,7 @@ class _AboutUsState extends State<AboutUs> with SingleTickerProviderStateMixin {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              'Numéro de téléphone : ',
+                              'Phone number : ',
                               style: TextStyle(fontSize: 16.0,
 
                               ),
@@ -166,7 +170,7 @@ class _AboutUsState extends State<AboutUs> with SingleTickerProviderStateMixin {
                     ),
                     SizedBox(height: 20.0),
                     Text(
-                      'Suivez-nous sur les réseaux sociaux',
+                      'Follow us on social media',
                       style: TextStyle(
                         fontSize: 20.0,
                         fontWeight: FontWeight.bold,

@@ -26,9 +26,6 @@ return SafeArea(
             children: [
               Stack(
                   children: [
-
-
-
                    ClipPath(
               clipper: DrawClip2(),
                        child: Container(
@@ -36,7 +33,7 @@ return SafeArea(
                     height: size.height * 0.8,
                     decoration: BoxDecoration(
                   gradient: LinearGradient(
-               colors: [Color(0xff429C9C), Color(0xffCFF4D2)],
+               colors: [ Color(0xff6a22ff), Color(0xffCFF4D2)],
                  begin: Alignment.bottomCenter,
                end: Alignment.bottomRight)),
    ),
@@ -48,7 +45,7 @@ return SafeArea(
                height: size.height * 0.8,
             decoration: BoxDecoration(
            gradient: LinearGradient(
-             colors: [Color(0xff329C9C), Color(0xffCFF4D2)],
+             colors: [ Color(0xff6a22ff), Color(0xffCFF4D2)],
 
                      begin: Alignment.topLeft,
                   end: Alignment.bottomRight)),
@@ -77,37 +74,27 @@ return SafeArea(
                        height: 20,
 ),
                               const Text(
-                      "New Job  ",
+                      "New job offer  ",
                 style: TextStyle(
                color: Colors.white,
                  fontFamily: 'OpenSans',
-                 fontSize: 20,
+                 fontSize: 25,
              fontWeight: FontWeight.w600),
 ),
                             Form(
                               child: Column(
                                children: [
-                               const  RoundedInputField(
-                                 hintText: "Name",  icon: Icons.person  ),
-                                const  RoundedInputField(
-                               hintText: "Email", icon: Icons.email  ),
-                                    const  RoundedInputField(
-                                 hintText: "Phone",  icon: Icons.phone  ),
-                                  const   RoundedInputField(
-                                   hintText: "Country", icon: Icons.house  ),
-                                 const   RoundedInputField(
+                                    RoundedInputField(
                                   hintText: "Job", icon: Icons.work  ),
-                                   const   RoundedInputField(
+                                   RoundedInputField(
                                 hintText: "Framework ", icon: Icons.laptop),
-                                   const   RoundedInputField(
+                                     RoundedInputField(
                                     hintText: "Experience  ", icon: Icons.access_time_filled ),
-
                                  RoundedButtonSignup(text: 'Add', press: () {Navigator.pushNamed(context, '/home');
 }),
                                   const SizedBox(
                                    height: 10,
 ),
-
                                      const SizedBox(
                                    height: 20,
 ),

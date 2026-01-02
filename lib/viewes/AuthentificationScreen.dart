@@ -22,7 +22,7 @@ class authentificationscreenState extends State<AuthentificationScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-       backgroundColor: Color.fromARGB(255, 124, 241, 222), 
+       backgroundColor:Colors.white,
   
              
       body: Center(
@@ -35,7 +35,7 @@ class authentificationscreenState extends State<AuthentificationScreen> {
                 ? ' Authentificated'
                 : 'Please Unlock with biometrics',
                      style: TextStyle(
-                                color: Colors.white,
+                                color: Color(0xff6a22ff),
                                 fontFamily: 'serif',
                                 fontSize:20,
                                 fontWeight: FontWeight.w600),),
@@ -59,7 +59,7 @@ class authentificationscreenState extends State<AuthentificationScreen> {
         canauthentificate = canauthentificate;
       });
       didauthentificate = await auth.authenticate(
-          localizedReason: " please authentificate to goto next screen",
+          localizedReason: " Please authentificate to go to next screen",
           options: const AuthenticationOptions(biometricOnly: true));
       setState(() {});
       if (didauthentificate) {
