@@ -1,16 +1,39 @@
-# apppliaction_with_amal
+# DevWork
 
-A new Flutter project.
+Une application mobile Flutter pour la recherche d'emploi avec backend Laravel.
 
-## Getting Started
+## Description
 
-This project is a starting point for a Flutter application.
+DevWork est une plateforme mobile qui connecte les candidats et les entreprises pour faciliter la recherche d'emploi et le recrutement.
 
-A few resources to get you started if this is your first Flutter project:
+## Structure du projet
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+- **Frontend** : Application Flutter (interface mobile)
+- **Backend** : API Laravel (dans le dossier `dev_work_back/devwork`)
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Fonctionnalités
+
+- Authentification utilisateur
+- Profils candidats et entreprises
+- Publication et recherche d'offres d'emploi
+- Système de notifications
+- Chat intégré
+- Interface d'administration
+
+## Installation
+
+### Frontend Flutter
+```bash
+flutter pub get
+flutter run
+```
+
+### Backend Laravel
+```bash
+cd dev_work_back/devwork
+composer install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate
+php artisan serve
+```
